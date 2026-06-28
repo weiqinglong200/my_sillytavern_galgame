@@ -22,14 +22,14 @@
               v-for="entry in localBook.entries"
               :key="entry.id"
               class="entry-item"
-              :class="{ active: selectedEntryId === entry.id, disabled: !entry.enabled }"
+              :class="{ active: selectedEntryId === entry.id, disabled: entry.selective === false }"
               @click="selectedEntryId = entry.id"
             >
               <div class="entry-item-main">
-                <span class="entry-name">{{ entry.name || '未命名条目' }}</span>
-                <span class="entry-keys" v-if="entry.keys.length">{{ entry.keys.join(', ') }}</span>
+                <span class="entry-name">{{ entry.comment || '未命名条目' }}</span>
+                <span class="entry-keys" v-if="entry.keys && entry.keys.length">{{ entry.keys.join(', ') }}</span>
               </div>
-              <input type="checkbox" v-model="entry.enabled" @click.stop />
+              <input type="checkbox" v-model="entry.selective" @click.stop />
             </div>
             <div v-if="localBook.entries.length === 0" class="empty-text">
               点击上方按钮添加词条
@@ -39,7 +39,7 @@
 
         <div class="editor-pane" v-if="selectedEntry">
           <div class="field-row header-row">
-            <input v-model="selectedEntry.name" class="entry-name-input" placeholder="条目名称 (仅作备注)" />
+            <input v-model="selectedEntry.comment" class="entry-name-input" placeholder="条目名称 (仅作备注)" />
             <button class="delete-btn" @click="deleteSelectedEntry">删除条目</button>
           </div>
 
@@ -104,7 +104,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue';
+import { ref, computed } from 'vue';
 import type { Lorebook, LorebookEntry } from '../../sillytavern/types';
 import { useSillytavern } from '../../composables/useSillytavern';
 
@@ -146,12 +146,13 @@ const secondaryKeysString = computed({
 const addEntry = () => {
   const newEntry: LorebookEntry = {
     id: crypto.randomUUID(),
-    name: '新条目',
+    comment: '新条目',
     keys: [],
     secondaryKeys: [],
     content: '',
-    enabled: true,
-    insertionOrder: 50,
+    selective: true,
+    selectiveLogic: 'and_any',
+    addMemo: false,
     caseSensitive: false,
     matchWholeWords: false,
     constant: false,

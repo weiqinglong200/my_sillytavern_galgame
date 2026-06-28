@@ -83,6 +83,7 @@ const handleCreateChat = async () => {
   justify-content: space-between;
   align-items: center;
   background: #111;
+  flex-shrink: 0;
 }
 
 .chat-modal-header h2 {
@@ -107,8 +108,7 @@ const handleCreateChat = async () => {
   display: flex;
   flex: 1;
   overflow: hidden;
-  height: 100%; /* 确保它有明确高度 */
-  min-height: 0;
+  height: 100%;
 }
 
 .sidebar {
@@ -117,7 +117,8 @@ const handleCreateChat = async () => {
   display: flex;
   flex-direction: column;
   background: #141414;
-  height: 100%; /* 让侧边栏撑满高度 */
+  height: 100%;
+  flex-shrink: 0;
 }
 
 .new-chat-btn {
@@ -189,7 +190,7 @@ const handleCreateChat = async () => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  height: 100%; /* 必须加明确高度限制 */
+  height: 100%;
 }
 
 .chat-view {
@@ -197,8 +198,7 @@ const handleCreateChat = async () => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  height: 100%; /* 撑满剩余高度 */
-  min-height: 0;
+  height: 100%;
 }
 
 .empty-state {

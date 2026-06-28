@@ -19,7 +19,6 @@
         </div>
         <div v-else class="message-content-wrapper">
           <div class="bubble">
-            <!-- 简单渲染，实际项目可能需要 markdown 渲染器 -->
             {{ msg.content }}
           </div>
           <div class="msg-actions">
@@ -57,7 +56,6 @@ const editingId = ref<string | null>(null);
 const editDraft = ref('');
 const messagesRef = ref<HTMLElement | null>(null);
 
-// 自动滚动到底部
 watch(() => activeChat.value?.messages.length, async () => {
   await nextTick();
   if (messagesRef.value) {
@@ -68,16 +66,16 @@ watch(() => activeChat.value?.messages.length, async () => {
 const handleSendClick = async () => {
   if (!input.value.trim() || isSending.value) return;
   const content = input.value;
-  input.value = ''; // 提前清空提升体验
+  input.value = '';
   await sendMessage(content);
 };
 
 const handleSend = async (e?: KeyboardEvent) => {
-  if (e && e.shiftKey) return; // Shift+Enter 允许换行
+  if (e && e.shiftKey) return;
 
   if (!input.value.trim() || isSending.value) return;
   const content = input.value;
-  input.value = ''; // 提前清空提升体验
+  input.value = '';
   await sendMessage(content);
 };
 
@@ -110,7 +108,7 @@ const confirmEdit = async () => {
 }
 
 .messages {
-  flex: 1 1 0; /* 这里的 1 1 0 是关键，防止子元素溢出撑破父元素 */
+  flex: 1; /* 这里使用原生的flex: 1即可，上面父级容器设置了完整的height: 100%和overflow: hidden就能有效控制 */
   overflow-y: auto;
   padding: 20px;
   display: flex;
@@ -246,9 +244,10 @@ const confirmEdit = async () => {
 .input-bar {
   padding: 15px;
   background: #111;
-  border: 10px solid red; /* 为你特意标红的 10px 边框 */
+  border-top: 1px solid #333; /* 恢复正常的顶部边框，去掉了之前的红框 */
   display: flex;
   gap: 10px;
+  flex-shrink: 0; /* 确保输入框不会被消息区域挤压 */
 }
 
 .input-bar textarea {

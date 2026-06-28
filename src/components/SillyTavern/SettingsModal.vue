@@ -97,7 +97,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, watch } from 'vue';
+import { ref, watch } from 'vue';
 import { useSillytavern } from '../../composables/useSillytavern';
 import type { AppSettings } from '../../sillytavern/types';
 
